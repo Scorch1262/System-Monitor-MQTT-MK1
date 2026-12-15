@@ -31,7 +31,8 @@ def unmask(data, current):
 log = logging.getLogger(__name__)
 CONTENT_TYPES = {".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8",
                  ".js": "application/javascript; charset=utf-8", ".png": "image/png",
-                 ".ico": "image/x-icon", ".svg": "image/svg+xml"}
+                 ".ico": "image/x-icon", ".svg": "image/svg+xml",
+                 ".webmanifest": "application/manifest+json; charset=utf-8"}
 
 
 class Api:
@@ -172,6 +173,12 @@ def make_handler(api, web_dir, asset_dir):
                     return self._file(web_dir, path[len("/static/"):])
                 if path == "/favicon.ico":
                     return self._file(asset_dir, "icon.ico")
+                if path in ("/apple-touch-icon.png", "/apple-touch-icon-precomposed.png"):
+                    return self._file(asset_dir, "apple-touch-icon.png")
+                if path.startswith("/icons/"):
+                    return self._file(asset_dir, path[len("/icons/"):])
+                if path == "/manifest.webmanifest":
+                    return self._file(web_dir, "manifest.webmanifest")
                 if path.startswith("/api/"):
                     return self._json(*api.get(path, netaccess.is_local_client(self.client_address[0])))
                 self._json(404, {"error": "nicht gefunden"})

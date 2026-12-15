@@ -1,6 +1,6 @@
 # System-Monitor-MQTT-MK1
 
-**Version 1.4.3**
+**Version 1.5.0**
 
 Kleines Programm, das im Hintergrund läuft und die Systemauslastung regelmäßig an einen
 MQTT-Broker sendet. Eingestellt wird alles über eine Webseite im Dashboard-Design
@@ -80,9 +80,9 @@ Update: `git pull` im geklonten Ordner und `install.sh` erneut ausführen.
 **Variante C – offline per Zip** (Release-Datei `…-linux.zip` oder Repo-Zip; Brume 2: scp nur mit `-O`):
 
 ```
-scp -O System-Monitor-MQTT-MK1-v1.4.3-linux.zip root@192.168.8.1:/root/
+scp -O System-Monitor-MQTT-MK1-v1.5.0-linux.zip root@192.168.8.1:/root/
 ssh root@192.168.8.1
-cd /root && unzip -o System-Monitor-MQTT-MK1-v1.4.3-linux.zip
+cd /root && unzip -o System-Monitor-MQTT-MK1-v1.5.0-linux.zip
 sh System-Monitor-MQTT-MK1/install.sh
 ```
 
@@ -162,6 +162,14 @@ Voraussetzung: ein **Release** mit höherer Versionsnummer – der Workflow erst
 sobald `VERSION` in `app/version.py` erhöht wurde. Liegt die exe in einem Ordner ohne
 Schreibrecht (z. B. `C:\Programme`), das Programm für das Update als Administrator starten.
 Unter OpenWrt braucht HTTPS die Stammzertifikate (`ca-bundle`, installiert `install.sh` mit).
+
+## Als App auf iPad / iPhone
+
+Webseite in **Safari** öffnen (`http://<IP>:8095/`) → **Teilen** → **Zum Home-Bildschirm**.
+Es erscheint das App-Symbol „System-Monitor“; die Seite öffnet sich danach im Vollbild ohne
+Safari-Leisten. Android/Chrome: Menü → *Zum Startbildschirm hinzufügen* (Web-App-Manifest mit
+Symbolen ist vorhanden). Ein bereits abgelegtes Lesezeichen ohne Symbol einmal entfernen und neu
+anlegen – iOS übernimmt das Symbol nur beim Anlegen.
 
 ## Windows Defender / SmartScreen
 
@@ -251,6 +259,11 @@ System-Monitor-MQTT-MK1.spec   PyInstaller-Spezifikation
 ```
 
 ## Änderungen
+
+### 1.5.0
+- App-Symbol für den Home-Bildschirm (iPad/iPhone: `apple-touch-icon`, Android: Web-App-Manifest mit normalem und „maskable“ Symbol)
+- Als Home-Bildschirm-App im Vollbild (ohne Safari-Leisten), Name „System-Monitor“, dunkle Statusleiste
+- Ränder berücksichtigen Statusleiste, Kamera-Aussparung und Home-Balken
 
 ### 1.4.3
 - Übersicht zeigt nur vorhandene Kategorien: Kacheln für GPU, Lüfter, Temperaturen, Laufwerke und Netzwerk erscheinen nur, wenn es dafür Werte gibt

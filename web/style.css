@@ -202,3 +202,20 @@ body:not(.linux) .linux-only { display: none !important; }
 
 body.readonly .edit-only { display: none !important; }
 body.readonly #view-settings input, body.readonly #view-settings select { pointer-events: none; opacity: .65; }
+
+/* Home-Bildschirm-App (iPad/iPhone): Inhalt nicht unter Statusleiste, Kamera-Aussparung oder Home-Balken */
+.topbar {
+  padding-top: max(10px, env(safe-area-inset-top));
+  padding-left: max(18px, env(safe-area-inset-left));
+  padding-right: max(18px, env(safe-area-inset-right));
+}
+main {
+  padding-left: max(18px, env(safe-area-inset-left));
+  padding-right: max(18px, env(safe-area-inset-right));
+  padding-bottom: max(40px, env(safe-area-inset-bottom));
+}
+html { -webkit-text-size-adjust: 100%; }
+@media (display-mode: standalone) {
+  body { -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+  input, select, .preview, td { -webkit-user-select: text; user-select: text; }
+}
